@@ -7,20 +7,9 @@ public class HelloApp {
         if (args.length == 0) {
             greeting = "Hello, World!";
         } else {
-            StringBuilder nameBuilder = new StringBuilder();
-
-            // Enhanced for loop to append names with delimiter
-            for (String name : args) {
-                nameBuilder.append(name).append(", ");
-            }
-
-            // Remove trailing ", " using substring
-            if (nameBuilder.length() > 0) {
-                String names = nameBuilder.substring(0, nameBuilder.length() - 2);
-                greeting = "Hello, " + names + "!";
-            } else {
-                greeting = "Hello, World!";
-            }
+            // Use String.join to concatenate names with delimiter
+            String names = String.join(", ", args);
+            greeting = "Hello, " + names + "!";
         }
 
         // Print the greeting
