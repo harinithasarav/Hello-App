@@ -1,22 +1,29 @@
 public class HelloApp {
     public static void main(String[] args) {
 
-        StringBuilder nameText = new StringBuilder();
+        String greeting;
 
-        // If no arguments are provided
+        // Check if no arguments are provided
         if (args.length == 0) {
-            nameText.append("World");
-        }
-        // If arguments are provided
-        else {
+            greeting = "Hello, World!";
+        } else {
+            StringBuilder nameBuilder = new StringBuilder();
+
+            // Enhanced for loop to append names with delimiter
             for (String name : args) {
-                if (nameText.length() > 0) {
-                    nameText.append(", ");
-                }
-                nameText.append(name);
+                nameBuilder.append(name).append(", ");
+            }
+
+            // Remove trailing ", " using substring
+            if (nameBuilder.length() > 0) {
+                String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+                greeting = "Hello, " + names + "!";
+            } else {
+                greeting = "Hello, World!";
             }
         }
 
-        System.out.println("Hello, " + nameText + "!");
+        // Print the greeting
+        System.out.println(greeting);
     }
 }
